@@ -1,0 +1,70 @@
+{
+  "$schema": "https://code.claude.com/schemas/settings.json",
+  
+  "_comment": [
+    "Claude Code Hooks 設定ファイル",
+    "",
+    "設置場所:",
+    "- ユーザー全体: ~/.claude/settings.json",
+    "- プロジェクト: .claude/settings.json",
+    "",
+    "注意: プロジェクト設定がユーザー設定より優先されます",
+    "信頼できないリポジトリでは .claude/ ディレクトリを確認してください"
+  ],
+  
+  "permissions": {
+    "allow": [
+      "Read",
+      "Glob",
+      "Grep"
+    ],
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Read(~/.ssh/**)",
+      "Read(~/.aws/**)",
+      "Read(~/.gnupg/**)"
+    ]
+  },
+  
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash ~/.claude/hooks/auto-allow-safe.sh"
+          }
+        ]
+      },
+      {
+        "matcher": "Read",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash ~/.claude/hooks/auto-allow-safe.sh"
+          }
+        ]
+      },
+      {
+        "matcher": "Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash ~/.claude/hooks/auto-allow-safe.sh"
+          }
+        ]
+      },
+      {
+        "matcher": "Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash ~/.claude/hooks/auto-allow-safe.sh"
+          }
+        ]
+      }
+    ]
+  }
+}
